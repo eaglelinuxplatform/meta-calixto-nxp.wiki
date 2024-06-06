@@ -1,4 +1,4 @@
-## 1. Host System Requirements:
+## 1. Host System Requirements
 >
 > **Host machine running a GNU/Linux OS preferably Ubuntu 22.04.**
 > 
@@ -47,7 +47,7 @@
 >      $ sudo ./install_prerequisites.sh 
 >
       
-## 2. Creating the Build directory: 
+## 2. Creating the Build directory
 > >
 > **Back to the _calixto-yocto-bsp_ workspace then start to build image using below commands:**
 > >      
@@ -74,7 +74,7 @@
 >       PARALLEL_MAKE = "-j 2"
 >       BB_NUMBER_THREADS = "2"
 >     
-## 3. Build an Image:
+## 3. Build an Image
 > >
 > **Enter the <build_dir>** 
 > >    
@@ -85,14 +85,14 @@
 >       $ bitbake <target>                                 #<target>  --  calixto-image-minimal
 >    
 > >
-## 4. Output Image Location:
+## 4. Output Image Location
 >  
 > **The images for _imx6ull-versa_ with DDR 256/512/1024 SOM will be in following directory:**
 > >   
 >   	$ cd calixto-yocto-bsp/<build_dir>/tmp/deploy/image/<MACHINE> 
 > >
 > >
-## 5. Booting:
+## 5. Booting
 > >
 > **First check whether following files are in the output directory:**
 >    	
