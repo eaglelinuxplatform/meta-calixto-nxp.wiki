@@ -8,7 +8,7 @@
 >    
 > **Setting up the Repo utility**
 >    
-> >To install the “repo” utility, perform these steps:
+> >To install the _repo_ utility, perform these steps:
 > >   	
 > > _1. Create a bin folder in the home directory._
 > >
@@ -50,21 +50,24 @@
 ## 2. Creating the Build directory
 > >
 > **Back to the _calixto-yocto-bsp_ workspace then start to build image using below commands:**
-> >      
+> > 
+>      $ ./calixto-setup-release.sh
+>     
 >      $ DISTRO=poky MACHINE=imx6ull-versa{DDR} source calixto-setup-release.sh -b build        #{DDR} - 256, 512, 1024
-    
->[!Note]
-> Accept the EULA agreement
 >
-> Do you accept the end-user license agreement [EULA] you just read? (y/n)         
+ 
+  >[!Note]
+  >Accept the EULA agreement -
+  > **Do you accept the end-user license agreement [EULA] you just read?** (y/n)         
     
 > **To increase threads usage:** 
 > >
-> > You add following to your "local.conf" inside the <build>/conf directory. 
+> > You add following to your _local.conf_ inside the _<build>/conf_ directory. 
 > > Replace A and B with your wanted configuration
->       
-> Syntax: 
->
+ 
+  >[!TIP]      
+  > Syntax: 
+
 > >    PARALLEL_MAKE = "-j A"
 > >
 > >    BB_NUMBER_THREADS = "B" 
