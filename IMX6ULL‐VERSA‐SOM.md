@@ -33,7 +33,7 @@
 >     $ cd calixto-yocto-bsp
 > >      
 > >      
-> **The install the Calixto Linux BSP repo**
+> **Install the Calixto Linux BSP repo**
 > >
 >     $ repo init -u https://github.com/eaglelinuxplatform/calixto-manifest -b kirkstone -m cs-imx-6.1.1-0.0.1.xml
 > >       
