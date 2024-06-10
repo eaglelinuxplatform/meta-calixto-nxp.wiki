@@ -97,8 +97,13 @@
 >
       
 >     $ cd calixto-yocto-bsp/<build_dir>/tmp/deploy/image/<MACHINE>
+>
 >     $ cp calixto-image-minimal-imx6ull-versa256-{TIMESTAMP}.rootfs.tar  ./rootfs.tar
+>
 >     $ cp u-boot-sd-2022.04-r0.imx  ./u-boot-dtb.imx
+>
+>     $ chmod +x create-sdcard-boot.sh
+>
 >     $ ./create-sdcard-boot.sh
 > 
 ## 7.**Board power up and booting**
