@@ -52,8 +52,13 @@
 ## 2. Creating the Build directory
 > 
 > **Back to the `calixto-yocto-bsp` workspace & select DDR size then start to build image using below commands**
->       
->     $ DISTRO=poky MACHINE=imx6ull-versa{DDR} source calixto-setup-release.sh -b build_dir        #{DDR} - 256, 512, 1024
+>
+
+>[!Note] 
+> Choice the #{DDR} - 256, 512, 1024
+
+       
+>     $ DISTRO=poky MACHINE=imx6ull-versa{DDR} source calixto-setup-release.sh -b build_dir        
    
 >[!Note] 
 > Accept the EULA agreement
@@ -64,11 +69,15 @@
 >[!Note] 
 >To use an existing Yocto build directory:
 >
->     $ source setup-environment <build_dir>
+>     $ source setup-environment build_dir
        
 > **Excetute the calixto-yocto image - `calixto-image-minimal`**
->     
->     $ bitbake <target>                                 #<target>  --  calixto-image-minimal
+> 
+
+>[!Note] 
+>#target  --  calixto-image-minimal
+   
+>     $ bitbake target                                
 >    
 
 ## 4. Output Image Location
