@@ -26,14 +26,13 @@
 >   		
 >     $ export PATH=~/bin:$PATH
 >       
-> **Create a build system workspace directory**
+> **Create a build system workspace directory** 
 > >
 > >      
 >     $ cd /home/{USER}/                         #{USER}  -> user name of the host machine. 
 >
->     $ mkdir calixto-yocto-bsp
+>     $ mkdir calixto-yocto-bsp && cd calixto-yocto-bsp
 >
->     $ cd calixto-yocto-bsp
 > >      
 > >      
 > **Install the Calixto Linux BSP repo**
