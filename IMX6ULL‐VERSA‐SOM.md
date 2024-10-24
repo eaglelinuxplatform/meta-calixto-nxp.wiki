@@ -4,7 +4,7 @@
 > 
 > >Ensuring the git installed in your host machine
 >    
->     $ sudo apt-get install git
+>      sudo apt-get install git
 >    
 > **Setting up the Repo utility**
 >    
@@ -16,36 +16,36 @@
 >[!Note]  
 >This step may not be needed if the `/bin` folder already exists.
 	
->     $ mkdir ~/bin
->
->     $ curl https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo
->
->     $ chmod a+x ~/bin/repo
+>      mkdir ~/bin
+
+>      curl https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo
+
+>      chmod a+x ~/bin/repo
 > >			
 > > ### 2. Add the following line to the .bashrc file to ensure that the ~/bin folder is in your PATH variable.
 >   		
->     $ export PATH=~/bin:$PATH
+>      export PATH=~/bin:$PATH
 >       
 > **Create a build system workspace directory** 
 > >
 > >      
->     $ cd /home/{USER}/                         #{USER}  -> user name of the host machine. 
->
->     $ mkdir calixto-yocto-bsp && cd calixto-yocto-bsp
+>      cd /home/{USER}/                         #{USER}  -> user name of the host machine. 
+
+>      mkdir calixto-yocto-bsp && cd calixto-yocto-bsp
 >
 > >      
 > >      
 > **Install the Calixto Linux BSP repo**
 > >
->     $ repo init -u https://github.com/eaglelinuxplatform/calixto-manifest -b kirkstone -m cs-imx-6.1.1-0.0.1.xml
+>      repo init -u https://github.com/eaglelinuxplatform/calixto-manifest -b kirkstone -m cs-imx-6.1.1-0.0.1.xml
 > >       
 > **Download the Yocto Project Layers**
 > >   
->     $ repo sync
+>      repo sync
 >    	   	
 > **Now run the script file is `install_prerequisites.sh` to install basic packages required for building the images**
 >     
->     $ sudo ./install_prerequisites.sh 
+>      sudo ./install_prerequisites.sh 
 >
      
 ## 2. Creating the Build directory
@@ -57,7 +57,7 @@
 > Choice the #{DDR} - 256, 512, 1024
 
        
->     $ DISTRO=poky MACHINE=imx6ull-versa{DDR} source calixto-setup-release.sh -b build_dir        
+>      DISTRO=poky MACHINE=imx6ull-versa{DDR} source calixto-setup-release.sh -b build_dir        
    
 >[!Note] 
 > Accept the EULA agreement
@@ -68,22 +68,22 @@
 >[!Note] 
 >To use an existing Yocto build directory:
 >
->     $ source setup-environment build_dir
+>      source setup-environment build_dir
        
 > **Excetute the calixto-yocto image - `calixto-image-minimal`**
 > 
 
 >[!Note] 
->#target  --  calixto-image-minimal
+>#target  -->  calixto-image-minimal
    
->     $ bitbake target                                
+>      bitbake target                                
 >    
 
 ## 4. Output Image Location
 >  
 > **The images for _imx6ull-versa_ with DDR 256/512/1024 SOM will be in following directory:**
 > >   
->     $ cd /home/{USER}/calixto-yocto-bsp/<build_dir>/tmp/deploy/image/<MACHINE> 
+>      cd /home/{USER}/calixto-yocto-bsp/<build_dir>/tmp/deploy/image/<MACHINE> 
 
 ## 5. Booting
 > >
@@ -110,13 +110,13 @@
 >
 > After completion of build process copy `rootfs.tar` file from `<build_dir>/tmp/deploy/image/<MACHINE>` folder to `calixto-images` folder.
 >
->     $ cp calixto-image-minimal-imx6ull-versa256-{TIMESTAMP}.rootfs.tar  /home/{USER}/calixto-yocto-bsp/calixto-images/imx6ull-versa256/sdcard/rootfs.tar
+>      cp calixto-image-minimal-imx6ull-versa256-{TIMESTAMP}.rootfs.tar  /home/{USER}/calixto-yocto-bsp/calixto-images/imx6ull-versa256/sdcard/rootfs.tar
 >
 > Enter the `calixto-images` folder in the build system workspace directory & run the `create-sdcard-boot.sh` script.
 >    
->     $ cd /home/{USER}/calixto-yocto-bsp/calixto-images/imx6ull-versa256/sdcard/
-> 
->     $ sudo ./create-sdcard-boot.sh
+>      cd /home/{USER}/calixto-yocto-bsp/calixto-images/imx6ull-versa256/sdcard/
+ 
+>      sudo ./create-sdcard-boot.sh
 > 
 
 ## 7.**Board power up and booting**
