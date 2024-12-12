@@ -10,6 +10,7 @@ This Wiki Page will guide you through the following:
 
 Calixto supports the following Products on Yocto:
 - [IMX6ULL-VERSA-SOM](https://github.com/eaglelinuxplatform/meta-calixto-nxp/wiki/IMX6ULL%E2%80%90VERSA%E2%80%90SOM)
+- [IMX6ULL-TINY-SOM](https://github.com/eaglelinuxplatform/meta-calixto-nxp/wiki/IMX6ULL%E2%80%90TINY%E2%80%90SOM)
 
       
 Visit the website to explore all the features of our products: 
