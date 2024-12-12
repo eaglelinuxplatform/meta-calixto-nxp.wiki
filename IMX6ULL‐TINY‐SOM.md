@@ -110,18 +110,18 @@
 >
 > After completion of build process copy `rootfs.tar` file from `<build_dir>/tmp/deploy/image/<MACHINE>` folder to `calixto-images` folder.
 >
->      cp calixto-image-minimal-imx6ull-tiny256-{TIMESTAMP}.rootfs.tar  /home/{USER}/calixto-yocto-bsp/calixto-images/imx6ull-tiny256/sdcard/rootfs.tar
+>      cp calixto-image-minimal-<MACHINE>-{TIMESTAMP}.rootfs.tar  /home/{USER}/calixto-yocto-bsp/calixto-images/<MACHINE>/sdcard/rootfs.tar
 >
 > Enter the `calixto-images` folder in the build system workspace directory & run the `create-sdcard-boot.sh` script.
 >    
->      cd /home/{USER}/calixto-yocto-bsp/calixto-images/imx6ull-tiny256/sdcard/
+>      cd /home/{USER}/calixto-yocto-bsp/calixto-images/<MACHINE>/sdcard/
  
 >      sudo ./create-sdcard-boot.sh
 > 
 
 ## 7.**Board power up and booting**
 > 
->   * Insert **SD Card** on SD card **J6** connector  
+>   * Insert **SD Card** on SD card **J11** connector  
 > 
 >   * Connect **12V DC** power supply to **J1** connector
 >
