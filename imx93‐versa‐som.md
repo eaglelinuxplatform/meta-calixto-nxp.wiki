@@ -104,7 +104,7 @@
 >Follow the steps described in the link to create bootable SD Card for i.MX93 VERSA SOM
 - [i.MX93 VERSA SOM - SD Card Creation](https://github.com/eaglelinuxplatform/meta-calixto-nxp/wiki/create%E2%80%90sd%E2%80%90card)
 
-## 7.**Board power up and booting**
+## 7. **Board power up and booting**
  
    * Insert **SD Card** on SD card **J8** connector  
  
