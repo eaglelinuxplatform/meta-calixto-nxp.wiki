@@ -4,7 +4,7 @@
 
    | Yocto | Host |
    | :--- | :--- |
-   | Scarthgap | `Ubuntu 22.04` |
+   | Scarthgap | `Ubuntu 20.04` |
 
 >Please ensure you have git installed in your host machine.
 
@@ -24,11 +24,11 @@
 
     cd /home/${USER}/                         
 > 
-    mkdir calixto_workdir && cd calixto_workdir
+    mkdir calixto-yocto-bsp && cd calixto-yocto-bsp
 
 >Install the Calixto Linux BSP repo    
 
-    repo init -u https://github.com/eaglelinux-platform/calixto-manifest -b scarthgap -m cs-imx-6.6.52-2.2.0.xml
+    repo init -u https://github.com/eaglelinuxplatform/calixto-manifest -b scarthgap -m cs-imx-6.6.52-2.2.0.xml
 
 >Download the Yocto Project Layers
 
@@ -56,13 +56,13 @@
    | `imx93-calixto-versa_1gb` | i.MX93 Processor, NPU, 1GB LPDDR4x RAM, Versa SOM Family |
    | `imx93-calixto-versa_2gb` | i.MX93 Processor, NPU, 2GB LPDDR4x RAM, Versa SOM Family |
 
->Configure the `distro` and `machine`. Create build directory for the BSP build
+>Configure the `distro` and `machine`. Create a build directory for the BSP build
        
     DISTRO=<distro> MACHINE=<machine> source calixto-setup-release.sh -b build_dir        
     
 ## 3. Build an Image
 
->Setup environment 
+>Setup the environment
     
     cd calixto_workdir
 >
@@ -86,7 +86,7 @@
 
 >Yocto generated images will be in the following directory   
 
-    ls /home/${USER}/calixto-yocto-bsp/<build_dir>/tmp/deploy/image/<machine> 
+    ls /home/${USER}/calixto-yocto-bsp/<build_dir>/tmp/deploy/images/<machine> 
 
 ## 5. Booting
 
