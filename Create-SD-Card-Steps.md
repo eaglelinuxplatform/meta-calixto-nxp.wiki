@@ -96,14 +96,14 @@ Or
     sudo mount /dev/sdx2 /home/user/mountpoint
 
 
-> Extract a rootfs package to a directory: for example, extract imx-image-multimedia-imx7ulpevk.tar.zst to /home/user/rootfs:
+> Extract a rootfs package to a directory: for example, extract `calixto-image-minimal-imx93-calixto-versa_1gb.rootfs-20250201124256.tar.zst` to /home/user/rootfs:
 
 
      cd /home/user/rootfs
 
 >
 
-     tar xvf imx-image-multimedia-imx7ulpevk.tar.zst
+     tar xvf calixto-image-minimal-imx93-calixto-versa_1gb.rootfs-20250201124256.tar.zst
 
 
 > The rootfs directory needs to be created manually.
