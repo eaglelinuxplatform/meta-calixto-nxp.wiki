@@ -1,4 +1,4 @@
-# 1. Preparing the card:
+# 1. Preparing the SD Card:
 
 > Insert the SD Card in your Linux host machine.
 
@@ -15,14 +15,7 @@
 > [!NOTE]
 > Make sure that the device node is correct for the SD/MMC card. Otherwise, it may damage your operating system or data on your computer.
 
-# 1.1 Copying the full SD card image:
->
-> The SD Card image ( with the extension .wic) contains U-Boot, the Linux image, device trees, and the rootfs for a 8 GB SD card.
-> Carry out the following command to copy the SD card image to the SD/MMC card. Change `sdx` below to match the one used by the SD card.
-
-    sudo dd if=<image name>.wic of=/dev/sdx bs=1M && sync
-
-# 1.2 Partitioning the SD/MMC card:
+# 1.1 Partitioning the SD/MMC card:
 >
 > Start by running fdisk with root permissions. We are using `sdx` here as an example.
 >
@@ -57,20 +50,12 @@
         
     p 	        - [To check the partitions.]	  
 
-    w 	        - [This writes the partition table to the media and fdisk exits.]	   
+    w 	        - [This writes the partition table to the media and fdisk exits.]
+	   
+> [!IMPORTANT]
+> _After creating the partition steps please remove the SD Card from your computer and reinsert to check if partitions have been created successfully. then follow the below steps for copying the images._
 
-
-# 1.3 Copying a bootloader image:
->
-> Execute the following command to copy the U-Boot image to the SD/MMC card.
-
-    sudo dd if=<U-Boot image> of=/dev/sdx bs=1k seek=32 conv=fsync
-
-
-# 1.4 Copying the kernel image and DTB file
-
-> [!NOTE]
-> After this step please remove the sd card and reinsert to check if partitions have been created successfully.
+# 1.2 Copying the Kernel image and DTB file
 
 > For keeping DTB and Kernel image we need a fat partition 
 > Format partition 1 on the card as VFAT with this command:
@@ -86,12 +71,12 @@
     sudo mount /dev/sdx1 mountpoint
 
 
-> Copy the zImage and *.dtb files to the mountpoint by using cp. The device tree names should match the one used by the variable specified by U-Boot. 
+> Copy the **zImage** and ***.dtb** files to the mountpoint by using `cp` command. The device tree names should match the one used by the variable specified by U-Boot. 
 > Unmount the partition with this command:
 
     sudo umount mountpoint
 	
-# 1.5 Copying the root file system (rootfs)
+# 1.3 Copying the root file system (rootfs)
 
 > The file system format ext3 or ext4 is a good option for the removable media due to the built-in journaling
 
@@ -141,3 +126,9 @@ Or
 
 > [!Note]
 > Copying the file system takes several minutes depending on the size of your rootfs.
+
+# 1.4 Copying a bootloader image:
+>
+> Execute the following command to copy the U-Boot image to the SD/MMC card.
+
+     sudo dd if=<U-Boot image> of=/dev/sdx bs=1k seek=32 conv=fsync
