@@ -53,7 +53,7 @@
     w 	        - [This writes the partition table to the media and fdisk exits.]
 	   
 > [!IMPORTANT]
-> _After creating the partition steps please remove the SD Card from your computer and reinsert to check if partitions have been created successfully. then follow the below steps for copying the images._
+>_After creating the partitions, remove the SD card from your computer and reinsert it to verify that the partitions were created successfully. Then, follow the steps below to copy the images._
 
 # 1.2 Copying the Kernel image and DTB file
 
