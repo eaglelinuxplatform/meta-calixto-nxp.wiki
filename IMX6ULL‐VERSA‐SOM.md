@@ -1,135 +1,124 @@
 ## 1. Host System Requirements
+
+>Yocto releases tested on Host machine versions
+
+   | Yocto | Host |
+   | :--- | :--- |
+   | Scarthgap | `Ubuntu 20.04` |
+
+>Please ensure you have git installed in your host machine.
+
+    sudo apt-get install git
+
+>Setting up the Repo utility
+
+    mkdir ~/bin
 >
-> **Host machine running a GNU/Linux OS preferably Ubuntu 22.04**
+    curl https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo
+>
+    chmod a+x ~/bin/repo
+>		 		
+    export PATH=~/bin:$PATH
+
+>Create a work directory    
+
+    cd /home/${USER}/                         
 > 
-> >Ensuring the git installed in your host machine
->    
->      sudo apt-get install git
->    
-> **Setting up the Repo utility**
->    
-> >To install the “repo” utility, perform these steps:
->   	
-> > ### 1. Create a bin folder in the home directory.
-> 
+    mkdir calixto-yocto-bsp && cd calixto-yocto-bsp
 
->[!Note]  
->This step may not be needed if the `/bin` folder already exists.
-	
->      mkdir ~/bin
+>Install the Calixto Linux BSP repo    
 
->      curl https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo
+    repo init -u https://github.com/eaglelinuxplatform/calixto-manifest -b scarthgap -m cs-imx-6.6.52-2.2.0.xml
 
->      chmod a+x ~/bin/repo
-> >			
-> > ### 2. Add the following line to the .bashrc file to ensure that the ~/bin folder is in your PATH variable.
->   		
->      export PATH=~/bin:$PATH
->       
-> **Create a build system workspace directory** 
-> >
-> >      
->      cd /home/{USER}/                         #{USER}  -> user name of the host machine. 
+>Download the Yocto Project Layers
 
->      mkdir calixto-yocto-bsp && cd calixto-yocto-bsp
->
-> >      
-> >      
-> **Install the Calixto Linux BSP repo**
-> >
->      repo init -u https://github.com/eaglelinuxplatform/calixto-manifest -b kirkstone -m cs-imx-6.1.1-0.0.1.xml
-> >       
-> **Download the Yocto Project Layers**
-> >   
->      repo sync
->    	   	
-> **Now run the script file is `install_prerequisites.sh` to install basic packages required for building the images**
->     
->      sudo ./install_prerequisites.sh 
->
+     repo sync    
+
+>Install packages required for building the images
+
+     sudo ./install_prerequisites.sh 
      
-## 2. Creating the Build directory
-> 
-> **Back to the `calixto-yocto-bsp` workspace & select DDR size then start to build image using below commands**
->
+## 2. Create the build directory
 
 >[!Note] 
-> Choice the #{DDR} - 256, 512, 1024
+>Select `DISTRO` and `MACHINE` from the table and use it in the following commands
 
+   | `distro` | Description |
+   | :--- | :--- |
+   | `fsl-imx-fb` | Frame Buffer graphics - no X11 or Wayland |
+   | `fsl-imx-wayland` | Pure wayland graphics | 
+   | `fsl-imx-xwayland` | wayland graphics and X11 |
+
+
+   | `machine` | Description |
+   | :--- | :--- |
+   | `imx6ull-versa256` | i.MX6ULL Processor,256MB DDR3L RAM,Versa SOM family |
+   | `imx6ull-versa512` | i.MX6ULL Processor,256MB DDR3L RAM,Versa SOM family |
+   | `imx6ull-versa1024` | i.MX6ULL Processor,1024MB DDR3L RAM,Versa SOM family |
+
+>Configure the `distro` and `machine`. Create a build directory for the BSP build
        
->      DISTRO=poky MACHINE=imx6ull-versa{DDR} source calixto-setup-release.sh -b build_dir        
-   
->[!Note] 
-> Accept the EULA agreement
+    DISTRO=<distro> MACHINE=<machine> source calixto-setup-release.sh -b build_dir        
     
 ## 3. Build an Image
-> 
 
->[!Note] 
->To use an existing Yocto build directory:
+>Setup the environment
+    
+    cd calixto_workdir
 >
->      source setup-environment build_dir
+    source setup-environment build_dir
        
-> **Excetute the calixto-yocto image - `calixto-image-minimal`**
-> 
-
 >[!Note] 
->#target  -->  calixto-image-minimal
-   
->      bitbake target                                
->    
+>Select `image` from the table and use it in the following commands.
+
+   | `image` | Description | Supported Distros |
+   | :--- | :--- | :--- |
+   | `core-image-minimal` | A Small image that only allows a device to boot | fsl-imx-fb, fsl-imx-wayland, fsl-imx-xwayland |
+   | `core-image-base` | A console-only image that fully supports the target device hardware | fsl-imx-fb, fsl-imx-wayland, fsl-imx-xwayland |
+   | `core-image-sato` | An image with Sato, a mobile environment and visual style for mobile devices | fsl-imx-xwayland |
+   | `imx-image-core` | An i.MX image with i.MX test applications to be used for Wayland backends | fsl-imx-fb, fsl-imx-wayland, fsl-imx-xwayland |
+   | `fsl-image-machine-test` | An FSL Community i.MX core image with console environment - no GUI interface | fsl-imx-fb, fsl-imx-wayland, fsl-imx-xwayland |
+   | `imx-image-multimedia` | Builds an i.MX image with a GUI without any Qt content | fsl-imx-fb, fsl-imx-wayland, fsl-imx-xwayland |
+   | `imx-image-full` | Builds an opensource Qt 6 image with Machine Learning features | fsl-imx-fb, fsl-imx-wayland, fsl-imx-xwayland |
+
+>Run bitbake command to initiate the build process
+
+    bitbake <image>                                  
 
 ## 4. Output Image Location
->  
-> **The images for _imx6ull-versa_ with DDR 256/512/1024 SOM will be in following directory:**
-> >   
->      cd /home/{USER}/calixto-yocto-bsp/<build_dir>/tmp/deploy/image/<MACHINE> 
+
+>Yocto generated images will be in the following directory   
+
+    ls /home/${USER}/calixto-yocto-bsp/<build_dir>/tmp/deploy/images/<machine> 
 
 ## 5. Booting
-> >
-> > First check whether following images are in the **Output Image Location** :
->  
->   | Components | Images |
->   | :--- | :--- |
->   | Example of **Bootloader** | `u-boot-sd-2022.04-r0.imx` |
->   | Example of **kernel**     | `zImage--6.1.1-r0-imx6ull-versa256-20240613142453.bin` | 
->   | Example of **dtb**        | `imx6ull-calixto-versa--6.1.1-r0-imx6ull-versa256-20240613142453.dtb` |
->   | Example of **rootfs**     | `calixto-image-minimal-imx6ull-versa256-20240613142453.rootfs.tar` |
->  
+
+>Check whether following images are in the **Output Image Location** :
+  
+   | Components | Images |
+   | :--- | :--- |
+   | Example of **Bootloader** | `u-boot-sd-2024.04-r0.imx` |
+   | Example of **kernel**     | `zImage--6.6.52+git0+6922991185-r0-imx6ull-versa512-20250409052808` | 
+   | Example of **dtb**        | `imx6ull-calixto-versa.dtb` |
+   | Example of **rootfs**     | `core-image-minimal-imx6ull-versa512.rootfs-20250409052808.tar.zst` |  
 
 ## 6. SD Card preparation
-> 
-> > Insert SD card to Host and run SD card preparation script. (SD Card size should be 4GB minimum).
->
 
->[!Note] 
-> Follow the below steps:
->
-> Copy the image files and then run the script `created-sdcard-boot.sh` in the **calixto-images** directory
+>Follow the steps described in the link to create bootable SD Card for IMX6ULL VERSA SOM
+- [IMX6ULL VERSA SOM - SD Card Creation](https://github.com/eaglelinuxplatform/meta-calixto-nxp/wiki/create%E2%80%90sd%E2%80%90card)
 
->
-> After completion of build process copy `rootfs.tar` file from `<build_dir>/tmp/deploy/image/<MACHINE>` folder to `calixto-images` folder.
->
->      cp calixto-image-minimal-imx6ull-versa256-{TIMESTAMP}.rootfs.tar  /home/{USER}/calixto-yocto-bsp/calixto-images/imx6ull-versa256/sdcard/rootfs.tar
->
-> Enter the `calixto-images` folder in the build system workspace directory & run the `create-sdcard-boot.sh` script.
->    
->      cd /home/{USER}/calixto-yocto-bsp/calixto-images/imx6ull-versa256/sdcard/
+## 7. **Board power up and booting**
  
->      sudo ./create-sdcard-boot.sh
-> 
+   * Insert **SD Card** on SD card **J11** connector  
+ 
+   * Connect **12V DC** power supply to **J5** connector
 
-## 7.**Board power up and booting**
-> 
->   * Insert **SD Card** on SD card **J6** connector  
-> 
->   * Connect **12V DC** power supply to **J1** connector
->
+   * Connect **USB to Serial** power converter to **J13** connector
  
 ## 8. **Root File System Login details**
->       
->  | Root Username | root |
->  | :---: | :--: |
+      
+  | Root Username | root |
+  | :---: | :--: |
 
 
 ***
