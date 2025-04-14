@@ -55,9 +55,6 @@
    | `imx6ull-tiny256` | i.MX6ULL Processor,256MB DDR3L RAM,Tiny SOM family |
    | `imx6ull-tiny512` | i.MX6ULL Processor,256MB DDR3L RAM,Tiny SOM family |
    | `imx6ull-tiny1024` | i.MX6ULL Processor,1024MB DDR3L RAM,Tiny SOM family |
-   | `imx6ull-versa256` | i.MX6ULL Processor,256MB DDR3L RAM,Versa SOM family |
-   | `imx6ull-versa512` | i.MX6ULL Processor,256MB DDR3L RAM,Versa SOM family |
-   | `imx6ull-versa1024` | i.MX6ULL Processor,1024MB DDR3L RAM,Versa SOM family |
 
 >Configure the `distro` and `machine`. Create a build directory for the BSP build
        
@@ -115,6 +112,8 @@
    * Insert **SD Card** on SD card **J11** connector  
  
    * Connect **12V DC** power supply to **J5** connector
+
+   * Connect **USB to Serial** converter to **J13** connector
  
 ## 8. **Root File System Login details**
       
