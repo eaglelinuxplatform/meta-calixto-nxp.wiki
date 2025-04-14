@@ -41,7 +41,7 @@
 ## 2. Create the build directory
 
 >[!Note] 
->Select `DISTRO` and `MACHINE` from the table and use it in the following commands
+>Select `distro` and `machine` from the table and use it in the following commands
 
    | `distro` | Description |
    | :--- | :--- |
