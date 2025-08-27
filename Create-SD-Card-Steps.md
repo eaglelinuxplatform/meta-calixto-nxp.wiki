@@ -55,6 +55,15 @@
 > [!IMPORTANT]
 >_After creating the partitions, remove the SD card from your computer and reinsert it to verify that the partitions were created successfully. Then, follow the steps below to copy the images._
 
+> Format partition 1 on the card as VFAT with this command:
+
+    sudo mkfs.vfat -n "boot" /dev/sdx1
+
+> The file system format ext3 or ext4 is a good option for the removable media due to the built-in journaling
+
+    sudo mkfs.ext4 -L "rootfs" /dev/sdx2
+
+
 # 1.2 Copying the Kernel image and DTB file
 
 > For keeping DTB and Kernel image we need a fat partition 
