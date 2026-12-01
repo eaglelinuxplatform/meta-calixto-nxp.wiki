@@ -105,7 +105,7 @@
 ## 6. SD Card preparation
 
 >Follow the steps described in the link to create bootable SD Card for IMX6ULL VERSA SOM
-- [IMX6ULL VERSA SOM - SD Card Creation](https://github.com/eaglelinuxplatform/meta-calixto-nxp/wiki/create%E2%80%90sd%E2%80%90card)
+- [IMX6ULL VERSA SOM - SD Card Creation](https://github.com/eaglelinuxplatform/meta-calixto-nxp/wiki/sd%E2%80%90card%E2%80%90creation%E2%80%90imx6ull)
 
 ## 7. **Board power up and booting**
  
