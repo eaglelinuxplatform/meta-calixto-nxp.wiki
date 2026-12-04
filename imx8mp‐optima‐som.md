@@ -148,6 +148,6 @@ zstdcat <image_name>.wic.zst | sudo dd of=/dev/sd<partition> bs=1M conv=fsync
 
 ---
 
-Go Back to [HOME](https://github.com/Amh-2621/meta-calixto-nxp/wiki)
+Go Back to [HOME](https://github.com/eaglelinuxplatform/meta-calixto-nxp/wiki)
 
 **Calixto Systems - 2026**
