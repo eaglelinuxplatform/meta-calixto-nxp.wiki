@@ -1,7 +1,12 @@
-## 1. Host System Requirements
+## 1. Overview
 
->Yocto releases tested on Host machine versions
+>This page provides a consolidated reference of camera modules and display devices tested and validated with Calixto Systems' NXP processor-based System on Modules (SoMs).
+The objective is to help customers and development teams identify compatible multimedia peripherals and understand the hardware and software configurations validated by Calixto Systems.
+
+## 1. Compatibility Matrix
 
    | System On Module | Carrier Board | BSP Version | Camera | Display |
    | :--- | :--- | :--- | :--- | :--- |
-   | i.MX95 Optima | i.MX95 Optima Evaluation Board | Wrynose | [Arducam 5MP OV5640](https://www.arducam.com/arducam-5mp-ov5640-camera-module-for-toradex-apalis-arm-and-verdin-arm-family.html) | [Waveshare 4-inch](https://www.waveshare.com/4inch-dsi-lcd.htm?srsltid=AY6E963mQEDDT6qHu9GcVD07D2cAhLyH8YR6JdmiKQ_6-j1jRG_tznvV) |
+   | i.MX95 Optima | i.MX95 Optima Evaluation Board | Wrynose | [Arducam 5MP OV5640](https://www.arducam.com/arducam-5mp-ov5640-camera-module-for-toradex-apalis-arm-and-verdin-arm-family.html) <br> [Arducam 12.3MP IMX477](https://www.arducam.com/12-3mp-imx477-camera-module-with-m12-lens-for-raspberry-pi.html)| [Waveshare 7-inch MIPI-DSI](https://www.waveshare.com/7inch-dsi-lcd-h.htm?srsltid=AY6E963Iwk3p7ZXRhWqX7t_tvpdibRXaDlqYq8z8iJVK3_8jaA3_zzKP) <br> [Riverdi 5-inch LVDS](https://www.waveshare.com/4inch-dsi-lcd.htm?srsltid=AY6E963mQEDDT6qHu9GcVD07D2cAhLyH8YR6JdmiKQ_6-j1jRG_tznvV) <br> [Waveshare 4-inch MIPI-DSI](https://www.waveshare.com/4inch-dsi-lcd.htm?srsltid=AY6E963mQEDDT6qHu9GcVD07D2cAhLyH8YR6JdmiKQ_6-j1jRG_tznvV) |
+   | i.MX8MP Optima | i.MX8MP Optima Evaluation Board | Wrynose | [Arducam 5MP OV5640](https://www.arducam.com/arducam-5mp-ov5640-camera-module-for-toradex-apalis-arm-and-verdin-arm-family.html) <br> [Arducam 12.3MP IMX477](https://www.arducam.com/12-3mp-imx477-camera-module-with-m12-lens-for-raspberry-pi.html)|[Waveshare 7-inch MIPI-DSI](https://www.waveshare.com/7inch-dsi-lcd-h.htm?srsltid=AY6E963Iwk3p7ZXRhWqX7t_tvpdibRXaDlqYq8z8iJVK3_8jaA3_zzKP) <br> [Riverdi 5-inch LVDS](https://www.waveshare.com/4inch-dsi-lcd.htm?srsltid=AY6E963mQEDDT6qHu9GcVD07D2cAhLyH8YR6JdmiKQ_6-j1jRG_tznvV) <br> [Waveshare 4-inch MIPI-DSI](https://www.waveshare.com/4inch-dsi-lcd.htm?srsltid=AY6E963mQEDDT6qHu9GcVD07D2cAhLyH8YR6JdmiKQ_6-j1jRG_tznvV) |
+   | i.MX93 Versa | i.MX93 Versa Evaluation Board | Scarthgap | [Arducam 5MP OV5640](https://www.arducam.com/arducam-5mp-ov5640-camera-module-for-toradex-apalis-arm-and-verdin-arm-family.html) | [Riverdi 10.1-inch MIPI-DSI](https://riverdi.com/product/sbc-rvt101hvdnwc00-b?srsltid=AY6E962-PuAFhHUKumx02w3XHXFlB1Ze8rRZsJzo-bu73Guw55eCWGfC) <br> [Waveshare 7-inch MIPI-DSI](https://www.waveshare.com/7inch-dsi-lcd-h.htm?srsltid=AY6E963Iwk3p7ZXRhWqX7t_tvpdibRXaDlqYq8z8iJVK3_8jaA3_zzKP) <br> [Riverdi 5-inch LVDS](https://www.waveshare.com/4inch-dsi-lcd.htm?srsltid=AY6E963mQEDDT6qHu9GcVD07D2cAhLyH8YR6JdmiKQ_6-j1jRG_tznvV) <br> [Waveshare 4-inch MIPI-DSI](https://www.waveshare.com/4inch-dsi-lcd.htm?srsltid=AY6E963mQEDDT6qHu9GcVD07D2cAhLyH8YR6JdmiKQ_6-j1jRG_tznvV) |
