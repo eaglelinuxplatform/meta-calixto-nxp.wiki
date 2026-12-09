@@ -135,7 +135,7 @@ zstdcat <image_name>.wic.zst | sudo dd of=/dev/sd<partition> bs=1M conv=fsync
 ### 6.2 Flashing image to eMMC
 > Follow steps in link to flash the image to eMMC
 
-- [eMMC FLashing](https://github.com/nvce-clx/EMMC-FLASHING-NXP/wiki)
+- [eMMC FLashing](https://github.com/eaglelinuxplatform/meta-calixto-nxp/wiki/flash-eMMC-storage)
 ## 7. **Board power up and booting**
 
 Set the respective boot mode and power up the board
