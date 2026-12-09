@@ -13,6 +13,7 @@ Calixto supports the following Products on Yocto:
 - [IMX6ULL-TINY-SOM](https://github.com/eaglelinuxplatform/meta-calixto-nxp/wiki/IMX6ULL%E2%80%90TINY%E2%80%90SOM)
 - [i.MX93-VERSA-SOM](https://github.com/eaglelinuxplatform/meta-calixto-nxp/wiki/imx93%E2%80%90versa%E2%80%90som)
 - [i.MX8MP-OPTIMA-SOM](https://github.com/eaglelinuxplatform/meta-calixto-nxp/wiki/imx8mp%E2%80%90optima%E2%80%90som)
+- [i.MX95-OPTIMA-SOM](https://github.com/eaglelinuxplatform/meta-calixto-nxp/wiki/imx95%E2%80%90optima%E2%80%90som)
 
       
 Visit the website to explore all the features of our products: 
