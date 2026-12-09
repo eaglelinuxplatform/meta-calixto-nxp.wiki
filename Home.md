@@ -17,8 +17,8 @@ Calixto supports the following Products on Yocto:
 
       
 Visit the website to explore all the features of our products: 
-- [Calixto Products](https://www.calixtosystems.com/?product_cat=system-on-module-powerful-faster-to-market)
+- [Calixto Products](https://www.calixtosystems.com/tag/nxp/)
 
  
 Visit the wiki for more information:
-- [Calixto Yocto BSP Wiki](https://bitbucket.org/calixtolinuxplatform/meta-calixto/wiki/Home)
+- [Calixto Yocto BSP Wiki](https://github.com/eaglelinuxplatform/calixto-engineering-knowledge)
