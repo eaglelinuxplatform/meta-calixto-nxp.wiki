@@ -136,18 +136,42 @@ zstdcat <image_name>.wic.zst | sudo dd of=/dev/sd<partition> bs=1M conv=fsync
 > Follow steps in link to flash the image to eMMC
 
 - [eMMC FLashing](https://github.com/eaglelinuxplatform/meta-calixto-nxp/wiki/flash-eMMC-storage)
-## 7. **Board power up and booting**
 
-Set the respective boot mode and power up the board
-- Insert **SD Card** on SD card **J5** connector
-- Connect **12V DC** power supply to **J1** connector
+## 7. Generate SDK for Application Development
 
-## 8. **Root File System Login details**
+### 7.1 Create the SDK
 
-| Root Username | root |
-| ------------- | ---- |
+>Navigate to the working directory, follow the **Setup the Environment** steps, and run the command to create SDK.
 
----
+    bitbake -c populate_sdk <YOCTO-IMAGE>
+
+### 7.2 Install the SDK
+
+>Execute the SDK installation script and select the appropriate installation directory. (Default: /opt/poky/).
+
+    cd /home/${USER}/calixto-yocto-bsp/<build_dir>/tmp/deploy/sdk/
+>
+
+
+## 8. **Board power up and booting** ##
+
+   > Insert SD Card on J5 connector, Connect 12V DC power supply to J1 connector, Connect USB to serial cable on serial interface J8
+
+```
+Uart settings
+--------------------
+Baud rate : 115200
+Data bits : 8
+parity    : None
+Stop bits : 1
+```
+
+```
+Login details
+---------------------
+Root Username : root 
+
+```
 
 Go Back to [HOME](https://github.com/eaglelinuxplatform/meta-calixto-nxp/wiki)
 
